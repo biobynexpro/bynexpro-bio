@@ -1,211 +1,1095 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>01 DA PORRA TODA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0d">
 
-  <!-- OPEN GRAPH -->
-<meta property="og:title" content="Links oficiais | Junin Trader">
-<meta property="og:description" content="Acesse os links oficiais de Junin Trader, redes sociais e principais contatos em um só lugar.">
-<meta property="og:image" content="https://bio.bynexpro.com/junintrader/assets/og-image.jpg">
-<meta property="og:url" content="https://bio.bynexpro.com/junintrader">
-<meta property="og:type" content="website">
+  <!-- FAVICON BYNEX PRO -->
+<link rel="icon" type="image/png" sizes="32x32" href="https://bio.binexpro.com/favicon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="https://bio.binexpro.com/favicon.png?v=2">
+<link rel="shortcut icon" href="https://bio.binexpro.com/favicon.png?v=2">
+<link rel="apple-touch-icon" href="https://bio.binexpro.com/favicon.png?v=2">
 
-<!-- Twitter / WhatsApp -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bio.bynexpro.com/junintrader/assets/og-image.jpg">
+  <meta name="description" content="BYNEX PRO — Tecnologia, mercado financeiro e novas oportunidades.">
 
+  <!-- COMPARTILHAMENTO NAS REDES SOCIAIS (OPEN GRAPH) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BYNEX PRO | Tecnologia e Mercado Financeiro">
+  <meta property="og:description" content="BYNEX PRO — Tecnologia, mercado financeiro e novas oportunidades.">
+  <meta property="og:image" content="https://bio.binexpro.com/og-image.jpg">
+  <meta property="og:url" content="https://bio.binexpro.com/">
+  <meta property="og:site_name" content="BYNEX PRO">
+  <meta property="og:locale" content="pt_BR">
 
+  <!-- COMPARTILHAMENTO NO TWITTER / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BYNEX PRO | Tecnologia e Mercado Financeiro">
+  <meta name="twitter:description" content="BYNEX PRO — Tecnologia, mercado financeiro e novas oportunidades.">
+  <meta name="twitter:image" content="https://bio.binexpro.com/og-image.jpg">
+
+  <title>BYNEX PRO | Tecnologia e Mercado Financeiro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --bg: #090a0d;
+      --surface: #101216;
+      --surface-2: #15181e;
+      --orange: #ff812e;
+      --orange-light: #ffad69;
+      --text: #f5f5f5;
+      --muted: #9297a1;
+      --border: rgba(255,255,255,.09);
+      --green: #35d69a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 78% 18%, rgba(255,129,46,.11), transparent 35%),
+        radial-gradient(ellipse at 10% 60%, rgba(255,129,46,.055), transparent 30%),
+        #090a0d;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(9,10,13,.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .nav {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .brand-mark {
+      width: 35px;
+      height: 35px;
+      border: 1px solid rgba(255,129,46,.7);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--orange);
+      font-size: 19px;
+      background: rgba(255,129,46,.08);
+      box-shadow: 0 0 22px rgba(255,129,46,.12);
+    }
+
+    .brand span:last-child { color: var(--orange); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      color: #b8bbc2;
+      font-size: 13px;
+    }
+
+    .nav-links a:hover { color: var(--orange-light); }
+
+    .nav-button {
+      border: 1px solid rgba(255,129,46,.55);
+      padding: 11px 19px;
+      border-radius: 7px;
+      color: var(--orange-light);
+      font-size: 12px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .nav-button:hover {
+      background: var(--orange);
+      color: #111;
+      box-shadow: 0 0 25px rgba(255,129,46,.25);
+    }
+
+    .hero {
+      min-height: 760px;
+      padding: 155px 0 100px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,129,46,.24);
+      background: rgba(255,129,46,.055);
+      border-radius: 30px;
+      color: var(--orange-light);
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--orange);
+    }
+
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(42px, 5.2vw, 68px);
+      line-height: 1.06;
+      letter-spacing: -3.5px;
+      font-weight: 700;
+      max-width: 570px;
+    }
+
+    h1 .highlight {
+      color: var(--orange);
+      text-shadow: 0 0 35px rgba(255,129,46,.2);
+    }
+
+    .hero-description {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+      max-width: 455px;
+      margin: 25px 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .button-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 23px;
+      border-radius: 7px;
+      background: linear-gradient(110deg, #ff7928, #ff9b4d);
+      color: #17100b;
+      font-weight: 800;
+      font-size: 13px;
+      transition: .25s;
+      box-shadow: 0 8px 30px rgba(255,129,46,.16);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255,129,46,.3);
+    }
+
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 15px 20px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      color: #d5d6da;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(255,129,46,.5);
+      color: var(--orange-light);
+    }
+
+    .hero-note {
+      margin-top: 24px;
+      color: #717681;
+      font-size: 11px;
+    }
+
+    /* PAINEL DE MERCADO */
+
+    .visual-area {
+      position: relative;
+      perspective: 1000px;
+    }
+
+    .visual-glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      background: rgba(255,112,36,.15);
+      filter: blur(100px);
+      border-radius: 50%;
+      top: 10%;
+      left: 20%;
+      pointer-events: none;
+    }
+
+    .market-panel {
+      position: relative;
+      z-index: 2;
+      padding: 23px;
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(24,27,33,.97), rgba(12,14,18,.98));
+      box-shadow: 0 35px 90px rgba(0,0,0,.55), 0 0 55px rgba(255,129,46,.07);
+      transform: rotateY(-5deg) rotateX(2deg);
+      animation: panelFloat 7s ease-in-out infinite;
+    }
+
+    @keyframes panelFloat {
+      0%,100% { transform: rotateY(-5deg) rotateX(2deg) translateY(0); }
+      50% { transform: rotateY(-3deg) rotateX(1deg) translateY(-9px); }
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .panel-subtitle {
+      font-size: 10px;
+      color: #777e89;
+      margin-top: 5px;
+    }
+
+    .live-label {
+      color: var(--green);
+      font-size: 9px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .live-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    .market-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      padding: 21px 0 13px;
+    }
+
+    .market-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+
+    .market-caption {
+      font-size: 10px;
+      color: #818792;
+      margin-bottom: 5px;
+    }
+
+    .market-change {
+      color: var(--green);
+      font-size: 11px;
+      background: rgba(53,214,154,.09);
+      border: 1px solid rgba(53,214,154,.15);
+      padding: 7px 10px;
+      border-radius: 5px;
+    }
+
+    .chart-wrap {
+      height: 235px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 100% 47px, 54px 100%;
+    }
+
+    .chart-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .chart-line {
+      stroke-dasharray: 900;
+      stroke-dashoffset: 900;
+      animation: drawLine 3.5s ease forwards;
+    }
+
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .chart-candle {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: candleAppear .8s ease both;
+    }
+
+    @keyframes candleAppear {
+      from { opacity: 0; transform: scaleY(.15); }
+      to { opacity: 1; transform: scaleY(1); }
+    }
+
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      color: #707783;
+      font-size: 9px;
+      padding-top: 10px;
+    }
+
+    .panel-footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .mini-stat {
+      padding: 12px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 8px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .mini-stat span {
+      display: block;
+      color: #858b96;
+      font-size: 9px;
+      margin-bottom: 7px;
+    }
+
+    .mini-stat strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+    }
+
+    .floating-tag {
+      position: absolute;
+      z-index: 3;
+      padding: 13px 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 9px;
+      background: rgba(20,23,28,.94);
+      box-shadow: 0 15px 40px rgba(0,0,0,.4);
+      animation: tagFloat 5s ease-in-out infinite;
+    }
+
+    .floating-tag.one {
+      top: 14%;
+      right: -7%;
+    }
+
+    .floating-tag.two {
+      bottom: 10%;
+      left: -8%;
+      animation-delay: -2s;
+    }
+
+    @keyframes tagFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .tag-small {
+      color: #8d929d;
+      font-size: 9px;
+      margin-bottom: 6px;
+    }
+
+    .tag-value {
+      color: var(--orange-light);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* SEÇÕES */
+
+    .section {
+      padding: 105px 0;
+      border-top: 1px solid rgba(255,255,255,.055);
+    }
+
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 48px;
+    }
+
+    .section-kicker {
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(31px, 4vw, 45px);
+      line-height: 1.15;
+      letter-spacing: -1.8px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+      margin-top: 17px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(32px, 4vw, 43px);
+      line-height: 1.15;
+      letter-spacing: -1.8px;
+      margin-bottom: 22px;
+    }
+
+    .about-copy h2 span { color: var(--orange); }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 15px;
+    }
+
+    .about-visual {
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255,129,46,.15), transparent 55%),
+        linear-gradient(145deg, #171a20, #0d0f13);
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(255,129,46,.22);
+      border-radius: 50%;
+      animation: rotate 24s linear infinite;
+    }
+
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--orange);
+      border-radius: 50%;
+      box-shadow: 0 0 18px var(--orange);
+    }
+
+    .orbit::before { top: 25px; left: 35px; }
+    .orbit::after { bottom: 25px; right: 35px; }
+
+    .orbit.inner {
+      width: 185px;
+      height: 185px;
+      border-style: dashed;
+      animation-direction: reverse;
+      animation-duration: 32s;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+
+    .about-symbol {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 58px;
+      font-weight: 700;
+      color: var(--orange);
+      text-shadow: 0 0 45px rgba(255,129,46,.45);
+      z-index: 1;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 27px;
+      min-height: 230px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(24,27,33,.9), rgba(14,16,20,.9));
+      transition: .3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,129,46,.4);
+      box-shadow: 0 20px 45px rgba(0,0,0,.25);
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--orange);
+      background: rgba(255,129,46,.1);
+      border: 1px solid rgba(255,129,46,.2);
+      font-size: 20px;
+      margin-bottom: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .cta-section {
+      padding: 0 0 105px;
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 75px 25px;
+      border: 1px solid rgba(255,129,46,.25);
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse at 50% 120%, rgba(255,129,46,.2), transparent 55%),
+        linear-gradient(145deg, #17191e, #0e1014);
+    }
+
+    .cta-box::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border: 1px solid rgba(255,129,46,.1);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    .cta-box h2 {
+      position: relative;
+      font-size: clamp(30px, 4vw, 43px);
+      letter-spacing: -1.5px;
+      margin-bottom: 15px;
+    }
+
+    .cta-box p {
+      position: relative;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 540px;
+      margin: 0 auto 27px;
+    }
+
+    .cta-box .button-primary { position: relative; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-copy {
+      color: #777d87;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .footer-brand span { color: var(--orange); }
+
+    .disclaimer {
+      color: #656b75;
+      font-size: 10px;
+      margin-top: 9px;
+    }
+
+    /* ANIMAÇÕES DE ENTRADA */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 65px; }
+      .hero { padding-top: 140px; }
+      .hero-copy { max-width: 650px; }
+      .visual-area { width: min(620px, 100%); margin: auto; }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .floating-tag.one { right: -2%; }
+      .floating-tag.two { left: -2%; }
+    }
+
+    @media (max-width: 600px) {
+      .container { width: min(100% - 34px, 1160px); }
+      .nav { height: 68px; }
+      .brand { font-size: 20px; }
+      .nav-links { display: none; }
+      .nav-button { padding: 10px 13px; font-size: 10px; }
+      .hero { min-height: auto; padding: 125px 0 75px; }
+      h1 { font-size: 43px; letter-spacing: -2.4px; }
+      .hero-description { font-size: 14px; }
+      .hero-actions { align-items: stretch; }
+      .button-primary, .button-secondary { justify-content: center; }
+      .market-panel { padding: 16px; transform: none; animation: none; }
+      .market-value { font-size: 24px; }
+      .chart-wrap { height: 190px; }
+      .floating-tag { padding: 10px 12px; }
+      .floating-tag.one { right: -1%; top: -7%; }
+      .floating-tag.two { left: -1%; bottom: -7%; }
+      .panel-footer { gap: 6px; }
+      .mini-stat { padding: 9px 7px; }
+      .mini-stat strong { font-size: 12px; }
+      .mini-stat span { font-size: 8px; }
+      .section { padding: 75px 0; }
+      .features { grid-template-columns: 1fr; }
+      .feature-card { min-height: auto; }
+      .about-visual { min-height: 260px; }
+      .cta-section { padding-bottom: 75px; }
+      .cta-box { padding: 58px 20px; }
+      .footer-content { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="container hero-content">
-    <h1>
-  Junin Trader
-  <img src="assets/icons/verified.png" alt="Verificado" class="verified-icon">
-</h1>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="BYNEX PRO - início">
+        <span class="brand-mark">B</span>
+        <span>BYNEX <span>PRO</span></span>
+      </a>
 
-    <p>Da Favela para o topo</p>
-  </div>
-</section>
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#empresa">A empresa</a>
+        <a href="#diferenciais">Diferenciais</a>
+      </nav>
 
-<!-- NÚMEROS -->
-<section class="bio-numbers-wrapper">
-  <div class="container bio-numbers">
-    <div class="number-item">
-      <strong data-target="150">+150</strong>
-      <span>No Grupo da live</span>
+      <a href="#acessar" class="nav-button">Conheça a plataforma ↗</a>
     </div>
-    <div class="number-item">
-      <strong data-target="50">+50</strong>
-      <span>Projetos Desenvolvidos</span>
-    </div>
-    <div class="number-item">
-      <strong>+8</strong>
-      <span>Digitos faturados</span>
-    </div>
-  </div>
+  </header>
 
-  <!-- SETA -->
-  <div class="arrow-wrapper">
-    <button class="hero-arrows" id="scrollDown" aria-label="Descer">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </div>
-</section>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
 
-<!-- LINKS -->
-<!-- 1. NOVA SEÇÃO WRAPPER COM FUNDO FULL-WIDTH -->
-<section class="bio-background-wrapper">
-  <main class="bio-container" id="bioLinks">
-    <section class="bio-links">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Tecnologia e mercado financeiro
+          </div>
 
-    <!-- 2 em cima -->
-    <div class="bio-card" id="openMenu">
-  <img src="assets/buttons/whatsapp.png" alt="WhatsApp">
-</div>
+          <h1>
+            O mercado evolui.
+            <span class="highlight">Sua visão também.</span>
+          </h1>
 
+          <p class="hero-description">
+            Um ambiente que conecta tecnologia, informação e oportunidades
+            para quem acompanha de perto o universo do mercado financeiro.
+          </p>
 
-    <a href="https://bynexpro.com/login.html?ref=BYX12479" class="bio-card" target="_blank">
-      <img src="assets/buttons/corretora.png" alt="Corretora">
-    </a>
+          <div class="hero-actions">
+            <a href="#acessar" class="button-primary">
+              Conheça a BYNEX PRO <span>↗</span>
+            </a>
+            <a href="#empresa" class="button-secondary">
+              Descubra nossa proposta ↓
+            </a>
+          </div>
 
-    <!-- 1 central -->
-    <a href="" class="bio-card center" target="_blank">
-      <img src="assets/buttons/instagram.png" alt="Instagram">
-    </a>
+          <div class="hero-note">
+            Informação, tecnologia e uma nova perspectiva sobre o mercado.
+          </div>
+        </div>
 
-    <!-- 2 embaixo -->
-    <a href="https://wa.me/5522997390294?text=Quero%20entrar%20no%20grupo" class="bio-card" target="_blank">
-      <img src="assets/buttons/tiktok.png" alt="TikTok">
-    </a>
+        <div class="visual-area reveal">
+          <div class="visual-glow"></div>
 
-    <a href="https://wa.me/5522997390294?text=Quero%20fazer%20uma%20mentoria" class="bio-card" target="_blank">
-      <img src="assets/buttons/site.png" alt="Site">
-    </a>
+          <div class="floating-tag one">
+            <div class="tag-small">Análise de mercado</div>
+            <div class="tag-value">Visão estratégica</div>
+          </div>
 
-  </section>
+          <div class="market-panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Painel de mercado</div>
+                <div class="panel-subtitle">Visualização ilustrativa</div>
+              </div>
+              <div class="live-label">AMBIENTE VISUAL</div>
+            </div>
 
-  <footer class="bio-footer">
-    © Todos os direitos reservados
-  </footer>
-</main>
+            <div class="market-summary">
+              <div>
+                <div class="market-caption">Movimentação ilustrativa</div>
+                <div class="market-value">MERCADO</div>
+              </div>
+              <div class="market-change">Gráfico demonstrativo</div>
+            </div>
 
-<!-- MENU MODAL PREMIUM -->
-<div id="menuModal" class="modal">
-  <div class="modal-content">
-    <span class="close">&times;</span>
-    <h2>Menu de Contato</h2>
+            <div class="chart-wrap">
+              <svg viewBox="0 0 600 235" preserveAspectRatio="none" role="img" aria-label="Gráfico ilustrativo de candles financeiros">
+                <defs>
+                  <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ff812e" stop-opacity=".25"/>
+                    <stop offset="100%" stop-color="#ff812e" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="lineColor" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#ff812e"/>
+                    <stop offset="100%" stop-color="#ffc18e"/>
+                  </linearGradient>
+                </defs>
 
-    <form id="menuForm">
-      <label for="name">Nome:</label>
-      <input type="text" id="name" name="name" placeholder="Seu nome" required>
+                <path d="M0 175 L35 163 L65 171 L95 135 L125 146 L155 119 L185 132 L215 105 L245 117 L275 89 L305 105 L335 76 L365 88 L395 59 L425 78 L455 48 L485 66 L515 34 L545 47 L575 20 L600 28 L600 235 L0 235 Z"
+                  fill="url(#areaFill)"/>
 
-      <p>Selecione os serviços:</p>
-      <label><input type="checkbox" name="service" value="Fazer uma Alavancagem |"> Fazer uma Alavancagem</label>
-      
-     
+                <g opacity=".8" stroke-width="1.4">
+                  <g class="chart-candle" fill="#35d69a" stroke="#35d69a">
+                    <line x1="28" y1="135" x2="28" y2="180"/>
+                    <rect x="23" y="147" width="10" height="21" rx="1"/>
+                    <line x1="75" y1="125" x2="75" y2="174"/>
+                    <rect x="70" y="137" width="10" height="24" rx="1"/>
+                    <line x1="122" y1="112" x2="122" y2="159"/>
+                    <rect x="117" y="119" width="10" height="27" rx="1"/>
+                    <line x1="169" y1="104" x2="169" y2="149"/>
+                    <rect x="164" y="112" width="10" height="25" rx="1"/>
+                    <line x1="216" y1="91" x2="216" y2="139"/>
+                    <rect x="211" y="100" width="10" height="27" rx="1"/>
+                    <line x1="263" y1="80" x2="263" y2="126"/>
+                    <rect x="258" y="88" width="10" height="25" rx="1"/>
+                    <line x1="310" y1="67" x2="310" y2="116"/>
+                    <rect x="305" y="77" width="10" height="25" rx="1"/>
+                    <line x1="357" y1="54" x2="357" y2="101"/>
+                    <rect x="352" y="65" width="10" height="24" rx="1"/>
+                    <line x1="404" y1="47" x2="404" y2="92"/>
+                    <rect x="399" y="55" width="10" height="25" rx="1"/>
+                    <line x1="451" y1="34" x2="451" y2="80"/>
+                    <rect x="446" y="42" width="10" height="24" rx="1"/>
+                    <line x1="498" y1="24" x2="498" y2="67"/>
+                    <rect x="493" y="32" width="10" height="23" rx="1"/>
+                    <line x1="545" y1="15" x2="545" y2="57"/>
+                    <rect x="540" y="22" width="10" height="22" rx="1"/>
+                  </g>
 
-      <label for="obs">Observações:</label>
-      <textarea id="obs" name="obs" placeholder="Escreva algo se quiser..."></textarea>
+                  <g fill="#ff812e" stroke="#ff812e">
+                    <line x1="52" y1="145" x2="52" y2="190"/>
+                    <rect x="47" y="151" width="10" height="23" rx="1"/>
+                    <line x1="99" y1="132" x2="99" y2="171"/>
+                    <rect x="94" y="139" width="10" height="19" rx="1"/>
+                    <line x1="146" y1="110" x2="146" y2="153"/>
+                    <rect x="141" y="119" width="10" height="22" rx="1"/>
+                    <line x1="193" y1="99" x2="193" y2="144"/>
+                    <rect x="188" y="108" width="10" height="22" rx="1"/>
+                    <line x1="240" y1="85" x2="240" y2="130"/>
+                    <rect x="235" y="93" width="10" height="22" rx="1"/>
+                    <line x1="287" y1="74" x2="287" y2="119"/>
+                    <rect x="282" y="82" width="10" height="22" rx="1"/>
+                    <line x1="334" y1="60" x2="334" y2="108"/>
+                    <rect x="329" y="69" width="10" height="23" rx="1"/>
+                    <line x1="381" y1="49" x2="381" y2="95"/>
+                    <rect x="376" y="57" width="10" height="23" rx="1"/>
+                    <line x1="428" y1="39" x2="428" y2="84"/>
+                    <rect x="423" y="47" width="10" height="22" rx="1"/>
+                    <line x1="475" y1="28" x2="475" y2="75"/>
+                    <rect x="470" y="36" width="10" height="23" rx="1"/>
+                    <line x1="522" y1="19" x2="522" y2="62"/>
+                    <rect x="517" y="27" width="10" height="22" rx="1"/>
+                    <line x1="569" y1="10" x2="569" y2="49"/>
+                    <rect x="564" y="17" width="10" height="21" rx="1"/>
+                  </g>
+                </g>
 
-      <div class="modal-buttons">
-        <button type="submit" class="btn-send">Enviar</button>
-        <button type="button" class="btn-back" id="backBtn">Voltar</button>
+                <path class="chart-line" d="M0 180 C40 170 55 150 90 157 S140 130 175 136 S225 110 260 117 S310 85 345 95 S400 57 435 70 S485 39 520 47 S565 15 600 22"
+                  fill="none" stroke="url(#lineColor)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="600" cy="22" r="5" fill="#ffad69"/>
+                <circle cx="600" cy="22" r="11" fill="#ff812e" opacity=".18"/>
+              </svg>
+            </div>
+
+            <div class="chart-labels">
+              <span>VISÃO DE MERCADO</span>
+              <span>GRÁFICO ILUSTRATIVO</span>
+              <span>ANÁLISE</span>
+            </div>
+
+            <div class="panel-footer">
+              <div class="mini-stat">
+                <span>Tecnologia</span>
+                <strong>Digital</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Informação</span>
+                <strong>Estratégica</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Mercado</span>
+                <strong>Financeiro</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-tag two">
+            <div class="tag-small">Uma nova perspectiva</div>
+            <div class="tag-value">BYNEX PRO</div>
+          </div>
+        </div>
+
       </div>
-    </form>
-  </div>
-</div>
+    </section>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
+    <section class="section" id="empresa">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <div class="section-kicker">Sobre a BYNEX PRO</div>
+          <h2>
+            Tecnologia conectada a uma
+            <span>nova visão de mercado.</span>
+          </h2>
+          <p>
+            A BYNEX PRO apresenta uma proposta voltada ao universo financeiro,
+            reunindo uma identidade moderna e uma experiência digital pensada
+            para quem busca acompanhar as transformações do mercado.
+          </p>
+          <p>
+            Acreditamos que informação, tecnologia e clareza são elementos
+            importantes para explorar novas possibilidades em um ambiente
+            cada vez mais conectado.
+          </p>
+        </div>
 
-  /* CONTADOR ANIMADO SEM TREMER */
-  const counters = document.querySelectorAll(".bio-numbers strong[data-target]");
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = +el.dataset.target;
-        if (!el.classList.contains("counted")) {
-          el.classList.add("counted");
-          let count = 0;
-          const step = Math.max(20, 2000 / target);
-          const interval = setInterval(() => {
-            count++;
-            el.textContent = "+" + count;
-            if (count >= target) clearInterval(interval);
-          }, step);
+        <div class="about-visual reveal">
+          <div class="orbit"></div>
+          <div class="orbit inner"></div>
+          <div class="about-symbol">BP.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diferenciais">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div class="section-kicker">Nossa proposta</div>
+          <h2>Uma experiência que acompanha a evolução do mercado.</h2>
+          <p>
+            Uma apresentação digital que une identidade, tecnologia e
+            informação em um só ambiente.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card reveal">
+            <div class="feature-icon">⌁</div>
+            <h3>Visão de mercado</h3>
+            <p>
+              Uma abordagem conectada às movimentações e transformações
+              do universo financeiro.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">◈</div>
+            <h3>Experiência digital</h3>
+            <p>
+              Uma interface moderna, intuitiva e desenvolvida para facilitar
+              o acesso às informações.
+            </p>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">↗</div>
+            <h3>Tecnologia e inovação</h3>
+            <p>
+              Uma identidade que valoriza a evolução tecnológica e as
+              possibilidades do ambiente digital.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="acessar">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="section-kicker">BYNEX PRO</div>
+          <h2>Conheça nossa plataforma.</h2>
+          <p>
+            Explore o ambiente da BYNEX PRO e conheça melhor nossa proposta
+            para o universo do mercado financeiro.
+          </p>
+
+          <!-- TROQUE O LINK ABAIXO PELO ENDEREÇO REAL DA CORRETORA -->
+          <a href="https://bynexpro.com/login.html"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="button-primary">
+            Acessar plataforma <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <div class="footer-brand">BYNEX <span>PRO</span></div>
+        <div class="disclaimer">
+          Gráficos e indicadores apresentados nesta página são ilustrativos.
+          Não representam cotações ou resultados reais.
+        </div>
+      </div>
+
+      <div class="footer-copy">
+        © <span id="year"></span> BYNEX PRO. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Atualiza o ano automaticamente
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Animação suave ao entrar na tela
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
         }
-        observer.unobserve(el);
-      }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
     });
-  }, { threshold: 0.6 });
-  counters.forEach(c => observer.observe(c));
-
-  /* SCROLL SETA */
-  document.getElementById("scrollDown").addEventListener("click", () => {
-    document.getElementById("bioLinks").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-
-
-
-
-
-
-  
- const modal = document.getElementById("menuModal");
-const openBtn = document.getElementById("openMenu");
-const closeBtn = modal.querySelector(".close");
-const backBtn = document.getElementById("backBtn");
-
-openBtn.addEventListener("click", e => {
-  e.preventDefault();
-  modal.style.display = "flex"; // abre o modal
-});
-
-closeBtn.addEventListener("click", () => {
-  modal.style.display = "none"; // fecha
-});
-
-backBtn.addEventListener("click", () => {
-  modal.style.display = "none"; // fecha
-  window.scrollTo({ top:0, behavior:'smooth' });
-});
-
-window.addEventListener("click", e => {
-  if (e.target === modal) modal.style.display = "none"; // fecha ao clicar fora
-});
-
-
-  
-  /* ENVIO WHATSAPP */
-  const form = document.getElementById("menuForm");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const name = document.getElementById("name").value;
-    const obs = document.getElementById("obs").value;
-    const services = Array.from(document.querySelectorAll('input[name="service"]:checked'))
-                          .map(cb => cb.value)
-                          .join(', ');
-    const message = `Nome: ${name}\nServiços: ${services}\nObservações: ${obs}`;
-    const phone = "+5522997390294"; // ATENÇÃO: Substitua pelo número de telefone do Danilo trader
-    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
-  });
-
-});
-</script>
+  </script>
 
 </body>
 </html>

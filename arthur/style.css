@@ -582,3 +582,78 @@ body { font-family:'Poppins', sans-serif; background:var(--bg); color:var(--text
         transition: none;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   ENTRADA LATERAL DOS BOTÕES
+   ===================================== */
+
+.bio-card {
+    opacity: 0;
+    animation: buttonSideEntrance 0.8s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+.bio-card:nth-child(odd) {
+    --side: -45px;
+}
+
+.bio-card:nth-child(even) {
+    --side: 45px;
+}
+
+.bio-card:nth-child(1) { animation-delay: 0.15s; }
+.bio-card:nth-child(2) { animation-delay: 0.30s; }
+.bio-card:nth-child(3) { animation-delay: 0.45s; }
+.bio-card:nth-child(4) { animation-delay: 0.60s; }
+.bio-card:nth-child(5) { animation-delay: 0.75s; }
+.bio-card:nth-child(6) { animation-delay: 0.90s; }
+
+@keyframes buttonSideEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(var(--side)) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* Efeito ao passar o mouse */
+@media (hover: hover) {
+    .bio-card img {
+        transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .bio-card:hover img {
+        transform: translateY(-5px) scale(1.045);
+        filter: brightness(1.12);
+    }
+}
+
+/* Efeito ao tocar */
+.bio-card:active img {
+    transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bio-card {
+        opacity: 1;
+        animation: none;
+    }
+}
+
+
+
+
+
+
